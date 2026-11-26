@@ -1,47 +1,117 @@
 ---
 /**
- * Slot embed dashboard (Tableau Public / Looker Studio).
+ * Slot embed (Tableau Public / Looker Studio / Streamlit / web biasa).
  * Pola click-to-load: iframe pihak ketiga baru dibuat saat tombol ditekan
  * (lihat scripts/ui.ts) → halaman tetap ringan & skor Lighthouse terjaga.
  *
  * Format URL:
  *  - Tableau Public : https://public.tableau.com/views/<Workbook>/<Sheet>?:showVizHome=no&:embed=true
  *  - Looker Studio  : https://lookerstudio.google.com/embed/reporting/<id>/page/<pageId>
+ *  - Streamlit      : https://<app>.streamlit.app/?embed=true
+ *  - Web            : URL situs apa adanya (situs harus mengizinkan iframe)
  */
 import Play from '@lucide/astro/icons/play';
 import ExternalLink from '@lucide/astro/icons/external-link';
 import Monitor from '@lucide/astro/icons/monitor';
 import { t, isTodo } from '../i18n/utils';
 import type { Lang } from '../data/content';
+import type { EmbedProvider } from '../data/projects';
+
+export interface EmbedItem {
+  url: string;
+  provider: EmbedProvider;
+  label?: string;
+}
 
 interface Props {
-  url: string;
+  /** Satu item = frame biasa; lebih dari satu = satu frame dengan tab pilihan. */
+  items: EmbedItem[];
   title: string;
   lang: Lang;
-  provider: 'tableau' | 'looker';
   ratio?: string;
 }
-const { url, title, lang, provider, ratio = '16 / 10' } = Astro.props;
+const { items: rawItems, title, lang, ratio = '16 / 10' } = Astro.props;
 const ui = t(lang).caseStudy;
-const ready = !isTodo(url);
-const providerName = provider === 'tableau' ? 'Tableau Public' : 'Looker Studio';
-const openUrl = provider === 'tableau' ? url.replace(/[?&]:embed=true/, '') : url.replace('/embed/', '/');
+
+const hostOf = (u: string) => {
+  try {
+    return new URL(u).host;
+  } catch {
+    return 'Web';
+  }
+};
+const openUrlOf = ({ url, provider }: EmbedItem) =>
+  provider === 'tableau'
+    ? url.replace(/[?&]:embed=true/, '')
+    : provider === 'looker'
+      ? url.replace('/embed/', '/')
+      : provider === 'streamlit'
+        ? url.replace(/[?&]embed=true/, '')
+        : url;
+
+const items = rawItems
+  .filter((it) => !isTodo(it.url))
+  .map((it) => ({
+    ...it,
+    providerName: { tableau: 'Tableau Public', looker: 'Looker Studio', streamlit: 'Streamlit', web: hostOf(it.url) }[it.provider],
+    openUrl: openUrlOf(it),
+    title: it.label ? `${it.label} · ${title}` : title,
+  }));
+const ready = items.length > 0;
+const first = items[0];
+const tabbed = items.length > 1;
+const fallbackName = rawItems[0] ? { tableau: 'Tableau Public', looker: 'Looker Studio', streamlit: 'Streamlit', web: 'Web' }[rawItems[0].provider] : '';
+const barText = first ? (first.label ? `${first.label} · ${first.providerName}` : first.providerName) : fallbackName;
 ---
 
-<figure class="embed" style={`--ratio:${ratio}`} data-embed data-src={ready ? url : undefined} data-title={title}>
+<figure class="embed" style={`--ratio:${ratio}`} data-embed data-src={first?.url} data-title={first?.title ?? title}>
   <div class="card overflow-hidden">
     <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-      <span class="flex items-center gap-2 font-mono text-xs text-subtle">
-        <span class="flex gap-1.5" aria-hidden="true">
+      <span class="flex min-w-0 items-center gap-2 font-mono text-xs text-subtle">
+        <span class:list={['shrink-0 gap-1.5', tabbed ? 'hidden sm:flex' : 'flex']} aria-hidden="true">
           <span class="size-2.5 rounded-full bg-line-strong"></span>
           <span class="size-2.5 rounded-full bg-line-strong"></span>
           <span class="size-2.5 rounded-full bg-line-strong"></span>
         </span>
-        {providerName}
+        {
+          tabbed ? (
+            <>
+              <span class="flex shrink-0 gap-1 rounded-lg border border-line p-0.5" role="tablist" aria-label={ui.embedTitle}>
+                {items.map((it, i) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={i === 0 ? 'true' : 'false'}
+                    tabindex={i === 0 ? 0 : -1}
+                    class="rounded-md px-2.5 py-1 text-subtle transition-colors hover:text-fg aria-selected:bg-surface-2 aria-selected:text-fg"
+                    data-embed-tab
+                    data-src={it.url}
+                    data-open={it.openUrl}
+                    data-title={it.title}
+                    data-provider={it.providerName}
+                  >
+                    {it.label ?? it.providerName}
+                  </button>
+                ))}
+              </span>
+              <span class="hidden truncate sm:inline" data-embed-provider>
+                {first.providerName}
+              </span>
+            </>
+          ) : (
+            <span class="truncate">{barText}</span>
+          )
+        }
       </span>
       {
         ready && (
-          <a href={openUrl} target="_blank" rel="noopener noreferrer" class="link-u inline-flex items-center gap-1.5 text-xs text-muted hover:text-fg">
+          <a
+            href={first.openUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-u inline-flex shrink-0 items-center gap-1.5 text-xs text-muted hover:text-fg"
+            data-embed-open
+          >
             {ui.embedOpen}
             <ExternalLink size={13} aria-hidden="true" />
           </a>

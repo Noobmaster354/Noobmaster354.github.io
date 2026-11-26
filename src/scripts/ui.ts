@@ -93,6 +93,28 @@ function loadEmbed(btn: HTMLElement) {
   iframe.focus();
 }
 
+/* ---------- Embed: pilih pratinjau (tab) ---------- */
+function switchEmbed(tab: HTMLElement) {
+  const wrap = tab.closest<HTMLElement>('[data-embed]');
+  if (!wrap) return;
+  wrap.querySelectorAll<HTMLElement>('[data-embed-tab]').forEach((t) => {
+    const active = t === tab;
+    t.setAttribute('aria-selected', String(active));
+    t.tabIndex = active ? 0 : -1;
+  });
+  const { src = '', open = '', title = '', provider = '' } = tab.dataset;
+  wrap.dataset.src = src;
+  wrap.dataset.title = title;
+  wrap.querySelector<HTMLAnchorElement>('[data-embed-open]')?.setAttribute('href', open);
+  const providerEl = wrap.querySelector('[data-embed-provider]');
+  if (providerEl) providerEl.textContent = provider;
+  const iframe = wrap.querySelector('iframe');
+  if (iframe && iframe.src !== src) {
+    iframe.src = src;
+    iframe.title = title;
+  }
+}
+
 /* ---------- Delegasi klik ---------- */
 document.addEventListener('click', (e) => {
   const target = e.target as HTMLElement | null;
@@ -111,11 +133,25 @@ document.addEventListener('click', (e) => {
     return;
   }
 
+  const embedTab = target.closest<HTMLElement>('[data-embed-tab]');
+  if (embedTab) return switchEmbed(embedTab);
+
   const embedBtn = target.closest<HTMLElement>('[data-embed-load]');
   if (embedBtn) loadEmbed(embedBtn);
 });
 
 document.addEventListener('keydown', (e) => {
+  // Panah kiri/kanan untuk berpindah tab pratinjau
+  const tab = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('[data-embed-tab]');
+  if (tab && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    const tabs = [...(tab.parentElement?.querySelectorAll<HTMLElement>('[data-embed-tab]') ?? [])];
+    const next = tabs[(tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+    e.preventDefault();
+    next.focus();
+    switchEmbed(next);
+    return;
+  }
+
   if (e.key !== 'Escape') return;
   const btn = document.querySelector<HTMLButtonElement>('[data-menu-toggle][aria-expanded="true"]');
   if (btn) {

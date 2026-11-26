@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import SectionHeading from '../components/SectionHeading.astro';
+import photo from '../components/PP.png';
 import { t, isTodo } from '../i18n/utils';
 import { allSkills, type Lang } from '../data/content';
 import { projects } from '../data/projects';
@@ -36,12 +38,13 @@ const stats = [
         <div class="card-inner p-6 sm:p-8">
           <span class="spotlight" aria-hidden="true"></span>
           <div class="relative">
-            <!-- TODO (opsional): ganti monogram dengan foto profil via astro:assets <Image alt={ui.photoAlt} /> -->
             <div class="flex items-center gap-4">
-              <span
-                class="grid size-14 shrink-0 place-items-center rounded-xl border border-line-strong bg-surface-2 font-mono text-lg font-semibold text-accent"
-                aria-hidden="true">{site.initials}</span
-              >
+              <Image
+                src={photo}
+                alt={ui.photoAlt}
+                width={112}
+                class="size-14 shrink-0 rounded-xl border border-line-strong bg-surface-2 object-cover object-top"
+              />
               <div class="min-w-0">
                 <p class="font-medium text-fg">{site.name}</p>
                 {handle && <p class="truncate font-mono text-xs text-subtle">@{handle}</p>}

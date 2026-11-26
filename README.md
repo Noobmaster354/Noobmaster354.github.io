@@ -86,7 +86,7 @@ Semua proyek ada di [`src/data/projects.ts`](src/data/projects.ts), dalam array 
 | `background`, `data`, `method`, `findings`, `impact` | Array paragraf/poin untuk tiap bagian studi kasus |
 | `tools` | Daftar tools, mis. `['Python', 'Pandas']` |
 | `links` | Link publik (dashboard, repo, notebook) |
-| `embed` | Dashboard yang bisa disematkan: `provider` `'tableau'`, `'looker'`, atau `null` (tanpa embed) |
+| `embed` | Pratinjau yang disematkan: `provider` `'tableau'`, `'looker'`, `'streamlit'`, `'web'`, atau `null` (tanpa embed). Bisa satu objek atau array untuk beberapa pratinjau; `label` opsional tampil di bilah atas frame. |
 
 Poin yang diawali `TODO` di dalam array otomatis disembunyikan. Bila satu bagian kosong semua, tampil "Detail menyusul". Field `type`, `role`, dan `year` yang masih mengandung `TODO` juga tampil sebagai "Detail menyusul".
 
@@ -104,9 +104,20 @@ embed: {
 },
 ```
 
+Contoh beberapa pratinjau sekaligus (array). Semua pratinjau tampil dalam satu frame dengan tab pilihan berlabel `label`; item pertama tampil lebih dulu, dan `ratio` diambil dari item pertama:
+
+```ts
+embed: [
+  { provider: 'streamlit', url: 'https://nama-app.streamlit.app/?embed=true', label: { id: 'Dashboard analisis', en: 'Analysis dashboard' } },
+  { provider: 'web', url: 'https://nama-app.vercel.app/', label: { id: 'Aplikasi web', en: 'Web app' } },
+],
+```
+
 Format URL embed:
 - **Tableau Public:** `…/views/…?:showVizHome=no&:embed=true`
 - **Looker Studio:** `https://lookerstudio.google.com/embed/reporting/…`
+- **Streamlit:** `https://<app>.streamlit.app/?embed=true`
+- **Web:** URL situs biasa. Situs tersebut harus mengizinkan ditampilkan di iframe.
 
 Dashboard dimuat dari pihak ketiga hanya setelah pengunjung menekan tombol, supaya halaman tetap ringan. Selama `url` masih `TODO`, tampil keterangan "Embed dashboard akan ditambahkan".
 

@@ -5,6 +5,8 @@
  * dengan catatan "Detail menyusul" sampai kamu mengisinya.
  */
 
+import { imageConfig } from "astro:assets";
+
 export const languages = { id: 'Indonesia', en: 'English' } as const;
 export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'id';
@@ -48,7 +50,7 @@ const id = {
     greeting: 'Halo, saya',
     role: 'Data Analyst',
     tagline:
-      'Saya mengubah data mentah menjadi dashboard dan insight yang jelas, agar tim bisa mengambil keputusan dengan lebih yakin.',
+      'Saya mengubah data mentah menjadi insight yang jelas, agar tim bisa mengambil keputusan. Lifelong learner yang ingin terus belajar hal baru.',
     typingPrefix: 'Fokus saya:',
     typingWords: ['dashboard interaktif', 'analisis data eksploratif', 'machine learning terapan', 'storytelling data'],
     ctaProjects: 'Lihat Proyek',
@@ -123,9 +125,9 @@ const id = {
       links: 'Link',
     },
     meta: { role: 'Peran', period: 'Periode', type: 'Jenis', tools: 'Tools' },
-    embedTitle: 'Dashboard interaktif',
-    embedLoad: 'Muat dashboard interaktif',
-    embedHint: 'Dashboard dimuat dari layanan pihak ketiga hanya setelah kamu menekan tombol.',
+    embedTitle: 'Pratinjau interaktif',
+    embedLoad: 'Muat pratinjau',
+    embedHint: 'Konten dimuat dari layanan pihak ketiga hanya setelah kamu menekan tombol.',
     embedEmpty: 'Embed dashboard akan ditambahkan.',
     embedOpen: 'Buka di tab baru',
     pending: 'Detail menyusul',
@@ -186,7 +188,7 @@ const en: UI = {
   hero: {
     greeting: "Hi, I'm",
     role: 'Data Analyst',
-    tagline: 'I turn raw data into clear dashboards and insights, so teams can make decisions with confidence.',
+    tagline: 'I turn raw data into clear dashboards and insights, so teams can make decisions with confidence. A lifelong learner who keeps picking up new skills.',
     typingPrefix: 'I focus on',
     typingWords: ['interactive dashboards', 'exploratory data analysis', 'applied machine learning', 'data storytelling'],
     ctaProjects: 'View Projects',
@@ -261,9 +263,9 @@ const en: UI = {
       links: 'Links',
     },
     meta: { role: 'Role', period: 'Period', type: 'Type', tools: 'Tools' },
-    embedTitle: 'Interactive dashboard',
-    embedLoad: 'Load interactive dashboard',
-    embedHint: 'The dashboard is loaded from a third-party service only after you press the button.',
+    embedTitle: 'Interactive preview',
+    embedLoad: 'Load preview',
+    embedHint: 'The content is loaded from a third-party service only after you press the button.',
     embedEmpty: 'Dashboard embed coming soon.',
     embedOpen: 'Open in a new tab',
     pending: 'Details coming soon',
@@ -312,12 +314,12 @@ export const experience: ExperienceItem[] = [
     points: {
       id: [
         'Bergabung di Divisi Data Analyst.',
-        'Proyek akhir kelompok: dashboard Talent and Career Readiness di Looker Studio.',
+        'Proyek kelompok: dashboard Talent and Career Readiness di Looker Studio.',
         'TODO: tambahkan 1–2 tanggung jawab utama selama magang.',
       ],
       en: [
         'Part of the Data Analyst Division.',
-        'Group final project: a Talent and Career Readiness dashboard in Looker Studio.',
+        'Group project: a Talent and Career Readiness dashboard in Looker Studio.',
         'TODO: add 1–2 key responsibilities during the internship.',
       ],
     },
