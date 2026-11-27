@@ -125,8 +125,9 @@ Dashboard dimuat dari pihak ketiga hanya setelah pengunjung menekan tombol, supa
 - halaman detail ID & EN;
 - kartu di beranda dan nomor urutnya;
 - navigasi proyek sebelumnya/berikutnya;
-- sitemap;
-- angka "Studi kasus" di kartu Tentang.
+- sitemap.
+
+Angka "Studi kasus" di kartu Tentang **tidak** ikut otomatis: nilainya tetap `10+`, diatur di `stats` pada [`src/sections/About.astro`](src/sections/About.astro).
 
 Satu hal yang perlu diubah manual: kalimat **"Empat proyek…"** di `projects.intro` pada [`src/data/content.ts`](src/data/content.ts) (ID & EN).
 

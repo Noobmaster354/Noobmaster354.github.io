@@ -101,6 +101,8 @@ const id = {
     title: 'Mari berdiskusi.',
     intro: 'Terbuka untuk peluang Data Analyst, kolaborasi proyek, atau sekadar berbagi ide seputar data.',
     email: 'Email',
+    emailTitle: 'Hubungi saya lewat email.',
+    emailBody: 'Cara paling mudah untuk menghubungi saya. Tulis pesan langsung, atau salin alamatnya.',
     copyEmail: 'Salin email',
     copied: 'Email disalin ke clipboard',
     copyFailed: 'Gagal menyalin. Silakan salin manual.',
@@ -239,6 +241,8 @@ const en: UI = {
     title: "Let's talk.",
     intro: "Open to Data Analyst opportunities, project collaborations, or simply exchanging ideas about data.",
     email: 'Email',
+    emailTitle: 'Reach me by email.',
+    emailBody: 'The easiest way to get in touch. Write a message directly, or copy the address.',
     copyEmail: 'Copy email',
     copied: 'Email copied to clipboard',
     copyFailed: 'Could not copy. Please copy it manually.',
@@ -314,13 +318,13 @@ export const experience: ExperienceItem[] = [
     points: {
       id: [
         'Bergabung di Divisi Data Analyst.',
-        'Proyek kelompok: dashboard Talent and Career Readiness di Looker Studio.',
-        'TODO: tambahkan 1–2 tanggung jawab utama selama magang.',
+        'Proyek: dashboard Talent and Career Readiness di Looker Studio.',
+        'Mengerjakan pembersihan data, validasi data, dan uji statistik.',
       ],
       en: [
         'Part of the Data Analyst Division.',
-        'Group project: a Talent and Career Readiness dashboard in Looker Studio.',
-        'TODO: add 1–2 key responsibilities during the internship.',
+        'Project: a Talent and Career Readiness dashboard in Looker Studio.',
+        'Handled data cleaning, data validation, and statistical testing.',
       ],
     },
   },
@@ -328,11 +332,22 @@ export const experience: ExperienceItem[] = [
     kind: 'program',
     title: { id: 'Peserta Dicoding Coding Camp 2026', en: 'Dicoding Coding Camp 2026 Participant' },
     org: 'Dicoding',
-    // TODO: isi periode program, contoh "Feb 2026 – Jul 2026"
-    period: { id: 'TODO: periode', en: 'TODO: period' },
+    period: { id: 'Feb 2026 – Jul 2026', en: 'Feb 2026 – Jul 2026' },
     points: {
-      id: ['TODO: learning path yang diikuti (mis. Data Science).', 'TODO: capaian atau proyek utama.'],
-      en: ['TODO: learning path taken (e.g. Data Science).', 'TODO: key achievement or project.'],
+      id: [
+        'Learning path: Sains Data.',
+        'Mengumpulkan dan menyiapkan dataset citra daun.',
+        'Melakukan pembersihan data, praproses, dan penyiapan citra untuk pelatihan model.',
+        'Mengembangkan model machine learning untuk mengklasifikasikan penyakit daun dari gambar.',
+        'Berkolaborasi dengan tim untuk mengintegrasikan model ke aplikasi bagi pengguna.',
+      ],
+      en: [
+        'Learning path: Data Science.',
+        'Collected and prepared a leaf image dataset.',
+        'Performed data cleaning, preprocessing, and image preparation for model training.',
+        'Developed a machine learning model to classify leaf diseases from images.',
+        'Collaborated with the team to integrate the model into a user-facing app.',
+      ],
     },
   },
   {
@@ -341,8 +356,14 @@ export const experience: ExperienceItem[] = [
     org: 'Universitas AMIKOM Yogyakarta',
     period: { id: '2023 – 2027 (target)', en: '2023 – 2027 (expected)' },
     points: {
-      id: ['TODO (opsional): mata kuliah relevan, organisasi, atau IPK bila ingin ditampilkan.'],
-      en: ['TODO (optional): relevant courses, organizations, or GPA if you want to show it.'],
+      id: [
+        'IPK 3,79 dari 4,00.',
+        'Mata kuliah relevan: Sistem Manajemen Basis Data, Sistem Manajemen Basis Data Lanjutan, serta Pemrosesan & Visualisasi Data.',
+      ],
+      en: [
+        'GPA 3.79 out of 4.00.',
+        'Relevant courses: Database Management Systems, Advanced Database Management Systems, and Data Processing & Visualization.',
+      ],
     },
   },
   {
@@ -371,35 +392,35 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { label: 'Looker Studio', icon: 'looker', verified: true },
       { label: 'Tableau', icon: 'tableau', verified: true },
-      { label: 'Google Sheets', icon: 'googlesheets', verified: false }, // TODO: verifikasi
-      { label: 'Microsoft Excel', icon: 'excel', verified: false }, // TODO: verifikasi
+      { label: 'Google Sheets', icon: 'googlesheets', verified: true }, // TODO: verifikasi
+      { label: 'Microsoft Excel', icon: 'excel', verified: true }, // TODO: verifikasi
     ],
   },
   {
     name: { id: 'Pemrograman & Data', en: 'Programming & Data' },
     items: [
-      { label: 'Python', icon: 'python', verified: false }, // TODO: verifikasi
-      { label: 'Pandas', icon: 'pandas', verified: false }, // TODO: verifikasi
-      { label: 'NumPy', icon: 'numpy', verified: false }, // TODO: verifikasi
-      { label: 'SQL', icon: 'mysql', verified: false }, // TODO: verifikasi
-      { label: 'Jupyter / Colab', icon: 'jupyter', verified: false }, // TODO: verifikasi
+      { label: 'Python', icon: 'python', verified: true }, // TODO: verifikasi
+      { label: 'Pandas', icon: 'pandas', verified: true }, // TODO: verifikasi
+      { label: 'NumPy', icon: 'numpy', verified: true }, // TODO: verifikasi
+      { label: 'SQL', icon: 'mysql', verified: true }, // TODO: verifikasi
+      { label: 'Jupyter / Colab', icon: 'jupyter', verified: true }, // TODO: verifikasi
     ],
   },
   {
     name: { id: 'Machine Learning', en: 'Machine Learning' },
     items: [
-      { label: 'Scikit-learn', icon: 'scikitlearn', verified: false }, // TODO: verifikasi
-      { label: 'TensorFlow', icon: 'tensorflow', verified: false }, // TODO: verifikasi
+      { label: 'Scikit-learn', icon: 'scikitlearn', verified: true }, // TODO: verifikasi
+      { label: 'TensorFlow', icon: 'tensorflow', verified: true }, // TODO: verifikasi
     ],
   },
   {
     name: { id: 'Metode', en: 'Methods' },
     items: [
       { label: 'Exploratory Data Analysis', verified: true },
-      { label: 'Data Cleaning', verified: false }, // TODO: verifikasi
+      { label: 'Data Cleaning', verified: true }, // TODO: verifikasi
       { label: 'KPI & Dashboard Design', verified: true },
       { label: 'Classification', verified: true },
-      { label: 'Data Storytelling', verified: false }, // TODO: verifikasi
+      { label: 'Data Storytelling', verified: true }, // TODO: verifikasi
     ],
   },
 ];

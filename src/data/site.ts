@@ -9,12 +9,11 @@ export const site = {
   initials: 'SF',
 
   contact: {
-    // TODO: ganti dengan email asli yang ingin ditampilkan publik
-    email: 'TODO@example.com',
+    email: 'satriofazamubarok354@gmail.com',
     // TODO: nomor WhatsApp format internasional TANPA "+" dan spasi, contoh: 6281234567890
     whatsapp: 'TODO',
     // TODO: URL profil LinkedIn, contoh: https://www.linkedin.com/in/username
-    linkedin: 'TODO',
+    linkedin: 'https://www.linkedin.com/in/satrio-faza-mubarok-a94b283a7',
     // Akun GitHub dari nama repo ini — ganti bila berbeda
     github: 'https://github.com/Noobmaster354',
     // TODO: taruh file CV di public/cv.pdf

@@ -4,7 +4,6 @@ import SectionHeading from '../components/SectionHeading.astro';
 import photo from '../components/PP.png';
 import { t, isTodo } from '../i18n/utils';
 import { allSkills, type Lang } from '../data/content';
-import { projects } from '../data/projects';
 import { site } from '../data/site';
 
 interface Props {
@@ -17,10 +16,11 @@ const ui = t(lang).about;
 const github = site.contact.github;
 const handle = isTodo(github) ? '' : github.replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\/+$/, '');
 
-// Angka dihitung otomatis dari data: jumlah proyek & jumlah item skill unik
+// Studi kasus: angka tetap "10+" (total proyek, tidak semua ditampilkan di situs).
+// Skill & tools: dihitung otomatis dari jumlah item skill unik.
 const stats = [
-  { value: projects.length, label: ui.statProjects },
-  { value: new Set(allSkills.map((s) => s.label.trim().toLowerCase())).size, label: ui.statTools },
+  { value: 10, suffix: '+', label: ui.statProjects },
+  { value: new Set(allSkills.map((s) => s.label.trim().toLowerCase())).size, suffix: '', label: ui.statTools },
 ];
 ---
 
@@ -72,8 +72,8 @@ const stats = [
                   <div>
                     <dt class="sr-only">{s.label}</dt>
                     <dd>
-                      <span class="block text-3xl font-semibold tabular-nums tracking-tight text-fg sm:text-4xl" data-counter={s.value}>
-                        {s.value}
+                      <span class="block text-3xl font-semibold tabular-nums tracking-tight text-fg sm:text-4xl" data-counter={s.value} data-counter-suffix={s.suffix}>
+                        {s.value}{s.suffix}
                       </span>
                       <span class="mt-1 block font-mono text-xs text-subtle" aria-hidden="true">
                         {s.label}

@@ -119,8 +119,9 @@ export function splitHeadings(isAlive: () => boolean) {
 export function counters() {
   document.querySelectorAll<HTMLElement>('[data-counter]').forEach((el) => {
     const end = Number(el.dataset.counter) || 0;
+    const suffix = el.dataset.counterSuffix ?? '';
     const obj = { v: 0 };
-    el.textContent = '0';
+    el.textContent = '0' + suffix;
     ScrollTrigger.create({
       trigger: el,
       start: 'top 92%',
@@ -132,10 +133,10 @@ export function counters() {
           delay: 0.2,
           ease: 'power2.out',
           onUpdate: () => {
-            el.textContent = String(Math.round(obj.v));
+            el.textContent = Math.round(obj.v) + suffix;
           },
           onComplete: () => {
-            el.textContent = String(end);
+            el.textContent = end + suffix;
           },
         }),
     });
