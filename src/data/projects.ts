@@ -27,11 +27,24 @@ export interface Project {
   data: L<string[]>;
   method: L<string[]>;
   findings: L<string[]>;
+  /** Tabel data pendukung Temuan (opsional), tampil di balik tombol "Tampilkan tabel". */
+  findingsTables?: DataTable[];
   impact: L<string[]>;
+  /** Tabel opsional di bagian ke-5 (Dampak/Rekomendasi), sama seperti `findingsTables`. */
+  impactTables?: DataTable[];
+  /** 'recommendations' → bagian ke-5 berjudul "Rekomendasi" dan tampil sebagai daftar poin. Default: 'impact'. */
+  impactKind?: 'impact' | 'recommendations';
   tools: string[];
   links: { label: L; href: string }[];
   /** Satu embed, atau array bila proyek punya lebih dari satu pratinjau. */
   embed: Embed | Embed[];
+}
+
+export interface DataTable {
+  caption: L;
+  columns: L<string[]>;
+  /** Satu array per baris, urutannya sama dengan `columns`. */
+  rows: L<string[][]>;
 }
 
 export type EmbedProvider = 'tableau' | 'looker' | 'streamlit' | 'web';
@@ -111,6 +124,31 @@ export const projects: Project[] = [
       id: ['Mendukung rencana pengembangan program dan kurikulum STUPEN VINIX7.'],
       en: ['Supports planning for the STUPEN VINIX7 program and curriculum development.'],
     },
+    impactTables: [
+      {
+        caption: { id: 'Rekomendasi rencana pengembangan', en: 'Development plan recommendations' },
+        columns: {
+          id: ['Periode', 'Rencana'],
+          en: ['Period', 'Plan'],
+        },
+        rows: {
+          id: [
+            ['Bulan 1', 'Realokasi sumber daya mentor sesuai kapasitas kelas.'],
+            ['Bulan 1', 'Pengembangan kurikulum mikro-pembelajaran (micro-learning).'],
+            ['Bulan 2–3', 'Sosialisasi transferable skills atau penambahan divisi lintas disiplin.'],
+            ['Bulan 4', 'Penguatan kemitraan strategis berbasis benchmark kampus unggulan, serta evaluasi paruh waktu (mid-term review).'],
+            ['Bulan 5–6 (penguatan berkelanjutan)', 'Iterasi berbasis data (data-driven iteration) dan penyusunan laporan strategis untuk manajemen.'],
+          ],
+          en: [
+            ['Month 1', 'Reallocate mentor resources to match class capacity.'],
+            ['Month 1', 'Develop a micro-learning curriculum.'],
+            ['Months 2–3', 'Promote transferable skills or add cross-disciplinary divisions.'],
+            ['Month 4', 'Strengthen strategic partnerships benchmarked against top campuses, plus a mid-term review.'],
+            ['Months 5–6 (continuous strengthening)', 'Data-driven iteration and preparation of a strategic report for management.'],
+          ],
+        },
+      },
+    ],
     tools: ['Looker Studio','Pandas', 'Google Sheets', 'Python', 'Groq LLM', 'GitHub'],
     links: [
       {
@@ -179,7 +217,7 @@ export const projects: Project[] = [
       id: ['Dashboard untuk memantau distribusi data bagi anggota tim AI Engineer.', 'Klasifikasi jenis penyakit tanaman secara otomatis berbasis web.'],
       en: ['A dashboard for AI Engineer teammates to track the data distribution.', 'Automatic web-based classification of plant disease types.'],
     },
-    tools: ['Python', 'Collab', 'Pandas', 'Streamlit'],
+    tools: ['Python', 'Collab', 'Pandas', 'Streamlit', 'HTML', 'CSS', 'Github'],
     links: [
       {
         label: { id: 'Repositori: data, pembersihan, EDA & pemrosesan', en: 'Repository: data, cleaning, EDA & processing' },
@@ -255,39 +293,135 @@ export const projects: Project[] = [
   {
     slug: 'bikeflow-dashboard',
     cover: 'flow',
-    year: 'TODO',
+    year: '2026',
     title: { id: 'Dashboard Bikeflow', en: 'Bikeflow Dashboard' },
     type: { id: 'Dashboard · Dicoding', en: 'Dashboard · Dicoding' },
-    role: { id: 'Proyek individu — TODO: konfirmasi', en: 'Individual project — TODO: confirm' },
+    role: { id: 'Proyek individu', en: 'Individual project' },
     summary: {
-      id: 'Dashboard analisis data Bikeflow yang dibuat sebagai proyek di Dicoding.',
-      en: 'A Bikeflow data analysis dashboard built as a Dicoding project.',
+      id: 'Dashboard analisis pola permintaan sepeda sewaan Capital Bikeshare di Washington D.C. (2011–2012), dibuat sebagai Proyek Analisis Data di Dicoding.',
+      en: 'A dashboard analyzing Capital Bikeshare rental demand in Washington D.C. (2011–2012), built as a Data Analysis Project at Dicoding.',
     },
     background: {
-      id: ['Proyek analisis data dan dashboard dalam program belajar Dicoding.', 'TODO: pertanyaan bisnis yang dijawab.'],
-      en: ['A data analysis and dashboard project from a Dicoding learning program.', 'TODO: business questions answered.'],
+      id: [
+        'Capital Bikeshare adalah layanan bike sharing di Washington D.C. Dashboard ini memakai data periode 2011–2012 dan berasal dari Proyek Analisis Data Dicoding.',
+        'Tujuannya menganalisis pola permintaan berdasarkan musim dan jam operasional, untuk membantu mengoptimalkan distribusi armada dan strategi pertumbuhan layanan.',
+        'Musim mana yang paling produktif dan paling sepi selama 2011–2012?',
+        'Kapan jam puncak dan jam sepi, dan apa bedanya antara hari kerja dan hari libur?',
+      ],
+      en: [
+        'Capital Bikeshare is a bike-sharing service in Washington D.C. This dashboard uses 2011–2012 data and comes from the Dicoding Data Analysis Project.',
+        'The goal is to analyze demand patterns by season and operating hour, to help optimize fleet distribution and service growth strategy.',
+        'Which seasons were the busiest and the quietest in 2011–2012?',
+        'When are the peak and quiet hours, and how do working days differ from holidays?',
+      ],
     },
     data: {
-      id: ['TODO: dataset yang digunakan dan periode data.'],
-      en: ['TODO: dataset used and its time range.'],
+      id: ['Dataset Capital Bikeshare, Washington D.C., periode 2011–2012.'],
+      en: ['Capital Bikeshare dataset, Washington D.C., 2011–2012.'],
     },
     method: {
-      id: ['TODO: langkah wrangling, EDA, dan visualisasi.'],
-      en: ['TODO: wrangling, EDA, and visualization steps.'],
+      id: [
+        'Analisis deskriptif dan eksploratif.',
+        'Segmentasi hari kerja vs hari libur/akhir pekan.',
+        'Perbandingan antarmusim dan antartahun (2011 vs 2012).',
+        'Visualisasi pola permintaan.',
+        'Dashboard interaktif dengan filter tahun dan musim.',
+      ],
+      en: [
+        'Descriptive and exploratory analysis.',
+        'Segmentation of working days vs holidays/weekends.',
+        'Comparison across seasons and years (2011 vs 2012).',
+        'Visualization of demand patterns.',
+        'Interactive dashboard with year and season filters.',
+      ],
     },
     findings: {
-      id: ['TODO: temuan utama.'],
-      en: ['TODO: key findings.'],
+      id: [
+        'Gugur (Fall) adalah musim tersibuk dengan rata-rata 5.644 sewa per hari, sedangkan Semi (Spring) paling sepi dengan 2.604 per hari (selisih 3.040 per hari).',
+        'Hari kerja berpola komuter (bimodal): puncak pukul 17.00 dan sekitar pukul 08.00.',
+        'Hari libur dan akhir pekan berpola rekreasi (unimodal): puncak pukul 13.00.',
+        'Permintaan naik 65% dari 2011 ke 2012.',
+      ],
+      en: [
+        'Fall is the busiest season with an average of 5,644 rentals per day, while Spring is the quietest at 2,604 per day (a gap of 3,040 per day).',
+        'Working days follow a commuter pattern (bimodal): peaks at 5 PM and around 8 AM.',
+        'Holidays and weekends follow a leisure pattern (unimodal): a single peak at 1 PM.',
+        'Demand grew 65% from 2011 to 2012.',
+      ],
     },
-    impact: {
-      id: ['TODO: kesimpulan atau rekomendasi.'],
-      en: ['TODO: conclusion or recommendations.'],
-    },
-    tools: [], // TODO: mis. Python, Pandas, Streamlit
-    links: [
-      // TODO: { label: { id: 'Repositori GitHub', en: 'GitHub repository' }, href: 'https://github.com/Noobmaster354/...' },
+    findingsTables: [
+      {
+        caption: { id: 'Permintaan per musim', en: 'Demand by season' },
+        columns: {
+          id: ['Musim', 'Rata-rata per hari', 'Total sewa'],
+          en: ['Season', 'Average per day', 'Total rentals'],
+        },
+        rows: {
+          id: [
+            ['Gugur (Fall)', '5.644', '1.061.129'],
+            ['Panas (Summer)', '4.992', '918.589'],
+            ['Dingin (Winter)', '4.728', '841.613'],
+            ['Semi (Spring)', '2.604', '471.348'],
+          ],
+          en: [
+            ['Fall', '5,644', '1,061,129'],
+            ['Summer', '4,992', '918,589'],
+            ['Winter', '4,728', '841,613'],
+            ['Spring', '2,604', '471,348'],
+          ],
+        },
+      },
+      {
+        caption: { id: 'Pola per jam', en: 'Hourly pattern' },
+        columns: {
+          id: ['Segmen', 'Pola', 'Jam puncak', 'Jam tersepi'],
+          en: ['Segment', 'Pattern', 'Peak hour', 'Quietest hour'],
+        },
+        rows: {
+          id: [
+            ['Hari kerja', 'Komuter (bimodal)', '17.00 (525,3/jam); puncak kedua ±08.00', '03.00 (4,9/jam)'],
+            ['Libur & akhir pekan', 'Rekreasi (unimodal)', '13.00 (372,7/jam)', '04.00 (8,3/jam)'],
+          ],
+          en: [
+            ['Working days', 'Commuter (bimodal)', '5 PM (525.3/hour); second peak ~8 AM', '3 AM (4.9/hour)'],
+            ['Holidays & weekends', 'Leisure (unimodal)', '1 PM (372.7/hour)', '4 AM (8.3/hour)'],
+          ],
+        },
+      },
     ],
-    embed: { provider: null, url: '' },
+    impactKind: 'recommendations',
+    impact: {
+      id: [
+        'Promo membership di musim Semi (Spring) untuk mengangkat musim dengan permintaan terendah.',
+        'Penguatan armada di koridor komuter pada pukul 07.00–09.00 dan 16.00–18.00.',
+        'Penambahan unit dan stasiun, karena permintaan tumbuh 65%.',
+      ],
+      en: [
+        'Membership promotions in Spring to lift the weakest season.',
+        'More bikes along commuter corridors at 7–9 AM and 4–6 PM.',
+        'Add more bikes and stations, as demand grew 65%.',
+      ],
+    },
+    tools: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Streamlit', 'HTML', 'CSS', 'GitHub'],
+    links: [
+      {
+        label: { id: 'Dashboard Streamlit', en: 'Streamlit dashboard' },
+        href: 'https://bikeflow-dashboard-d2syyg9fceajl25kch4fau.streamlit.app/',
+      },
+      {
+        label: { id: 'Repositori GitHub', en: 'GitHub repository' },
+        href: 'https://github.com/Noobmaster354/BikeFlow-Dashboard',
+      },
+      {
+        label: { id: 'Dataset', en: 'Dataset' },
+        href: 'https://github.com/Noobmaster354/BikeFlow-Dashboard/tree/main/dataset',
+      },
+    ],
+    embed: {
+      provider: 'streamlit',
+      url: 'https://bikeflow-dashboard-d2syyg9fceajl25kch4fau.streamlit.app/?embed=true',
+      ratio: '16 / 10',
+    },
   },
 ];
 

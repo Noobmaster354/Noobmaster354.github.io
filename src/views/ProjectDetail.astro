@@ -5,8 +5,9 @@ import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import Layout from '../layouts/Layout.astro';
 import ProjectCover from '../components/ProjectCover.astro';
 import EmbedFrame from '../components/EmbedFrame.astro';
+import DataTables from '../components/DataTables.astro';
 import { t, localizePath, filled, isTodo } from '../i18n/utils';
-import { projects, type Project } from '../data/projects';
+import { projects, type Project, type DataTable } from '../data/projects';
 import type { Lang } from '../data/content';
 
 interface Props {
@@ -23,14 +24,28 @@ const next = projects[(idx + 1) % projects.length];
 
 const tools = p.tools.filter((x) => !isTodo(x));
 const links = p.links.filter((l) => !isTodo(l.href));
+const localize = (list: DataTable[] = []) =>
+  list.map((tb) => ({ caption: tb.caption[lang], columns: tb.columns[lang], rows: tb.rows[lang] }));
+// Tabel pendukung per bagian studi kasus (tampil di balik tombol Tampilkan tabel)
+const tablesFor: Partial<Record<string, ReturnType<typeof localize>>> = {
+  findings: localize(p.findingsTables),
+  impact: localize(p.impactTables),
+};
 const embeds = [p.embed].flat().flatMap((e) => (e.provider ? [{ ...e, provider: e.provider }] : []));
 
+// Proyek tertentu memakai bagian ke-5 untuk rekomendasi, bukan dampak
+const isRec = p.impactKind === 'recommendations';
 const sections = [
   { key: 'background', title: cs.sections.background, body: filled(p.background[lang]), as: 'p' },
   { key: 'data', title: cs.sections.data, body: filled(p.data[lang]), as: 'p' },
   { key: 'method', title: cs.sections.method, body: filled(p.method[lang]), as: 'ul' },
   { key: 'findings', title: cs.sections.findings, body: filled(p.findings[lang]), as: 'ul' },
-  { key: 'impact', title: cs.sections.impact, body: filled(p.impact[lang]), as: 'p' },
+  {
+    key: 'impact',
+    title: isRec ? cs.sections.recommendations : cs.sections.impact,
+    body: filled(p.impact[lang]),
+    as: isRec ? 'ul' : 'p',
+  },
 ] as const;
 
 const meta = [
@@ -109,7 +124,7 @@ const title = `${p.title[lang]} — ${ui.meta.projectTitleSuffix}`;
                   {s.title}
                 </h2>
               </div>
-              <div class="prose-case md:col-span-8 md:pt-6" data-reveal>
+              <div class="prose-case min-w-0 md:col-span-8 md:pt-6" data-reveal>
                 {s.body.length === 0 ? (
                   <p class="todo-note inline-block">{cs.pending}</p>
                 ) : s.as === 'ul' ? (
@@ -120,6 +135,9 @@ const title = `${p.title[lang]} — ${ui.meta.projectTitleSuffix}`;
                   </ul>
                 ) : (
                   s.body.map((b) => <p>{b}</p>)
+                )}
+                {(tablesFor[s.key]?.length ?? 0) > 0 && (
+                  <DataTables tables={tablesFor[s.key]!} showLabel={cs.tableShow} hideLabel={cs.tableHide} />
                 )}
               </div>
             </section>

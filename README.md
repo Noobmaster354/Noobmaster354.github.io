@@ -84,6 +84,9 @@ Semua proyek ada di [`src/data/projects.ts`](src/data/projects.ts), dalam array 
 | `year` | Tahun/periode, mis. `'2026'` |
 | `title`, `type`, `role`, `summary` | Judul, jenis proyek, peran kamu, ringkasan satu kalimat (dipakai juga sebagai meta description) |
 | `background`, `data`, `method`, `findings`, `impact` | Array paragraf/poin untuk tiap bagian studi kasus |
+| `findingsTables` | Opsional. Tabel data pendukung Temuan, tersembunyi di balik tombol **Tampilkan tabel**. Tiap tabel berisi `caption`, `columns`, dan `rows` (versi `id` & `en`). Contoh: proyek Bikeflow. |
+| `impactTables` | Opsional. Sama seperti `findingsTables`, tetapi tampil di bagian Dampak/Rekomendasi. Contoh: proyek Talent and Career Readiness. |
+| `impactKind` | Opsional. Isi `'recommendations'` agar bagian `impact` berjudul **Rekomendasi** (dan tampil sebagai daftar poin), bukan **Dampak**. Contoh: proyek Bikeflow. |
 | `tools` | Daftar tools, mis. `['Python', 'Pandas']` |
 | `links` | Link publik (dashboard, repo, notebook) |
 | `embed` | Pratinjau yang disematkan: `provider` `'tableau'`, `'looker'`, `'streamlit'`, `'web'`, atau `null` (tanpa embed). Bisa satu objek atau array untuk beberapa pratinjau; `label` opsional tampil di bilah atas frame. |

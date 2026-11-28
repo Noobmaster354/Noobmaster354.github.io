@@ -1,0 +1,105 @@
+---
+/**
+ * Tabel data pendukung (mis. di bagian Temuan), disembunyikan di balik tombol.
+ * Memakai <details> native: buka/tutup tanpa JS dan bisa dipakai dengan keyboard.
+ */
+import TableIcon from '@lucide/astro/icons/table';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+
+interface Table {
+  caption: string;
+  columns: string[];
+  rows: string[][];
+}
+interface Props {
+  tables: Table[];
+  showLabel: string;
+  hideLabel: string;
+}
+const { tables, showLabel, hideLabel } = Astro.props;
+
+// Kolom yang isinya angka semua → rata kanan
+const isNumeric = (v: string) => /^[\d.,\s%]+$/.test(v.trim());
+---
+
+<details class="data-tables mt-6" data-table-toggle>
+  <summary class="btn btn-ghost w-fit cursor-pointer select-none list-none">
+    <TableIcon size={15} aria-hidden="true" />
+    <span class="dt-show">{showLabel}</span>
+    <span class="dt-hide">{hideLabel}</span>
+    <ChevronDown size={15} class="dt-chevron" aria-hidden="true" />
+  </summary>
+
+  <div class="mt-5 space-y-6">
+    {
+      tables.map((tb) => {
+        const numericCols = tb.columns.map((_, ci) => tb.rows.length > 0 && tb.rows.every((r) => isNumeric(r[ci] ?? '')));
+        return (
+          <div class="overflow-x-auto rounded-xl border border-line">
+            <table class="w-full min-w-[28rem] border-collapse text-left text-sm">
+              <caption class="border-b border-line bg-surface-2 px-4 py-3 text-left font-mono text-xs uppercase tracking-wider text-subtle">
+                {tb.caption}
+              </caption>
+              <thead>
+                <tr class="border-b border-line">
+                  {tb.columns.map((col, ci) => (
+                    <th scope="col" class:list={['px-4 py-3 font-medium text-fg', numericCols[ci] && 'text-right']}>
+                      {col}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {tb.rows.map((row) => (
+                  <tr class="border-b border-line last:border-b-0">
+                    {row.map((cell, ci) =>
+                      ci === 0 ? (
+                        <th scope="row" class="px-4 py-3 font-medium text-fg">
+                          {cell}
+                        </th>
+                      ) : (
+                        <td class:list={['px-4 py-3 text-muted', numericCols[ci] && 'text-right tabular-nums']}>{cell}</td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      })
+    }
+  </div>
+</details>
+
+<style>
+  .data-tables summary::-webkit-details-marker {
+    display: none;
+  }
+  .data-tables .dt-hide,
+  .data-tables[open] .dt-show {
+    display: none;
+  }
+  .data-tables[open] .dt-hide {
+    display: inline;
+  }
+  .data-tables :global(.dt-chevron) {
+    transition: transform 0.3s ease;
+  }
+  .data-tables[open] :global(.dt-chevron) {
+    transform: rotate(180deg);
+  }
+</style>
+
+<script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  // Tinggi halaman berubah saat tabel dibuka/ditutup → hitung ulang posisi animasi scroll.
+  // Event `toggle` tidak bubble, jadi didengarkan lewat capture di document (sekali saja).
+  document.addEventListener(
+    'toggle',
+    (e) => {
+      if ((e.target as Element).matches?.('[data-table-toggle]')) ScrollTrigger.refresh();
+    },
+    true,
+  );
+</script>
